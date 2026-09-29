@@ -1,1 +1,9 @@
-const ("oliver", "17", "Norge")
+[
+    {
+        "artist": "Metallica",
+        "album": "Master of puppets",
+        "year": 1986,
+        "genre": "Metal",
+        "image":"images/Metallica_-_Master_of_Puppets_cover.jpg"
+    }
+]
