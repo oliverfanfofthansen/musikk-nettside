@@ -1,0 +1,208 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+
+    background-color: #121212;
+    color: #ffffff;
+}
+
+header {
+    text-align: center;
+    padding: 25px 20px;
+}
+
+header h1 {
+    margin: 0;
+}
+
+main {
+    width: 90%;
+    max-width: 1000px;
+
+    margin: 0 auto;
+    padding-bottom: 40px;
+}
+
+
+/* SØK */
+
+.search-section {
+    max-width: 700px;
+    margin: 20px auto;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+
+    font-size: 18px;
+}
+
+#search {
+    width: 100%;
+
+    padding: 14px;
+
+    font-size: 18px;
+
+    border: 2px solid #555;
+    border-radius: 10px;
+
+    background-color: #ffffff;
+    color: #111111;
+}
+
+
+/* SØKERESULTAT */
+
+#music-list {
+    list-style: none;
+
+    padding: 0;
+    margin: 8px 0 0 0;
+
+    background-color: #1e1e1e;
+
+    border-radius: 10px;
+
+    overflow: hidden;
+}
+
+#music-list li {
+    border-bottom: 1px solid #333;
+}
+
+#music-list li:last-child {
+    border-bottom: none;
+}
+
+#music-list button {
+    width: 100%;
+
+    padding: 14px;
+
+    border: none;
+
+    text-align: left;
+
+    font-size: 16px;
+
+    background-color: #1e1e1e;
+    color: white;
+
+    cursor: pointer;
+}
+
+#music-list button:hover,
+#music-list button:focus {
+    background-color: #333333;
+}
+
+.no-results {
+    padding: 14px;
+}
+
+
+/* ALBUMINFO */
+
+#album-info {
+    margin-top: 60px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 60px;
+}
+
+
+/* Pass på at hidden faktisk skjuler elementet */
+
+#album-info[hidden] {
+    display: none;
+}
+
+
+/* COVER */
+
+.album-cover {
+    flex: 1;
+    max-width: 400px;
+}
+
+#album-image {
+    width: 100%;
+
+    aspect-ratio: 1 / 1;
+
+    object-fit: cover;
+
+    border-radius: 20px;
+
+    display: block;
+}
+
+
+/* DATA */
+
+.album-data {
+    flex: 1;
+
+    background-color: #1e1e1e;
+
+    padding: 30px;
+
+    border-radius: 20px;
+}
+
+.album-data h2 {
+    margin-top: 0;
+
+    font-size: 32px;
+}
+
+.album-data p {
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+
+/* MOBIL */
+
+@media (max-width: 700px) {
+
+    header {
+        padding: 20px;
+    }
+
+    main {
+        width: 92%;
+    }
+
+    #album-info {
+        flex-direction: column;
+
+        gap: 30px;
+
+        margin-top: 40px;
+    }
+
+    .album-cover {
+        width: 100%;
+        max-width: 350px;
+    }
+
+    .album-data {
+        width: 100%;
+    }
+
+    .album-data h2 {
+        font-size: 26px;
+    }
+
+}

@@ -1,15 +1,71 @@
-<header>
-    <h1>Musikkbibliotek</h1>
-</header>
+<!DOCTYPE html>
+<html lang="no">
 
-<main>
-    <section>
-        <label for="search">Søk etter musikk</label>
-        <input id="search" type="search">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Musikkbibliotek</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Musikkbibliotek</h1>
+    </header>
+
+    <main>
+
+       <main>
+
+    <section class="search-section">
+        <label for="search">Søk etter album</label>
+
+        <input
+            id="search"
+            type="search"
+            placeholder="Søk etter album..."
+        >
+
+        <ul id="music-list" hidden></ul>
     </section>
 
-    <section>
-        <h2>Album</h2>
-        <ul id="music-list"></ul>
+
+    <section id="album-info" hidden>
+
+        <div class="album-cover">
+            <img id="album-image" src="" alt="">
+        </div>
+
+        <div class="album-data">
+            <h2 id="album-title"></h2>
+
+            <p>
+                <strong>Artist:</strong>
+                <span id="album-artist"></span>
+            </p>
+
+            <p>
+                <strong>År:</strong>
+                <span id="album-year"></span>
+            </p>
+
+            <p>
+                <strong>Sjanger:</strong>
+                <span id="album-genre"></span>
+            </p>
+        </div>
+
     </section>
+
 </main>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
