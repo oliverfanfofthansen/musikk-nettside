@@ -5,6 +5,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <meta
+        name="description"
+        content="Et musikkbibliotek hvor du kan søke etter album og se informasjon om dem."
+    >
+
     <title>Musikkbibliotek</title>
 
     <link rel="stylesheet" href="style.css">
@@ -12,57 +17,107 @@
 
 <body>
 
-    <header>
-        <h1>Musikkbibliotek</h1>
+    <header class="site-header">
+        <div class="header-content">
+            <p class="eyebrow">MUSIKKBIBLIOTEK</p>
+            <h1>Finn et album</h1>
+
+            <p class="intro">
+                Søk etter album eller artist for å finne musikk i samlingen.
+            </p>
+        </div>
     </header>
+
 
     <main>
 
-       <main>
+        <section class="search-section" aria-labelledby="search-heading">
 
-    <section class="search-section">
-        <label for="search">Søk etter album</label>
+            <h2 id="search-heading" class="visually-hidden">
+                Søk i musikkbiblioteket
+            </h2>
 
-        <input
-            id="search"
-            type="search"
-            placeholder="Søk etter album..."
-        >
+            <label for="search">
+                Søk etter album eller artist
+            </label>
 
-        <ul id="music-list" hidden></ul>
-    </section>
+            <div class="search-container">
+
+                <input
+                    id="search"
+                    type="search"
+                    placeholder="Søk på enten ett album eller artist"
+                    autocomplete="off"
+                >
+
+                <ul
+                    id="music-list"
+                    aria-label="Søkeresultater"
+                    aria-live="polite"
+                    hidden
+                ></ul>
+
+            </div>
+
+            <p id="search-status" class="search-status" aria-live="polite"></p>
+
+        </section>
 
 
-    <section id="album-info" hidden>
+        <section id="album-info" class="album-info" hidden>
 
-        <div class="album-cover">
-            <img id="album-image" src="" alt="">
-        </div>
+            <div class="album-cover-container">
+                <img
+                    id="album-image"
+                    class="album-image"
+                    src=""
+                    alt=""
+                >
+            </div>
 
-        <div class="album-data">
-            <h2 id="album-title"></h2>
 
-            <p>
-                <strong>Artist:</strong>
-                <span id="album-artist"></span>
-            </p>
+            <article class="album-data">
 
-            <p>
-                <strong>År:</strong>
-                <span id="album-year"></span>
-            </p>
+                <p class="album-label">ALBUM</p>
 
-            <p>
-                <strong>Sjanger:</strong>
-                <span id="album-genre"></span>
-            </p>
-        </div>
+                <h2 id="album-title"></h2>
 
-    </section>
+                <dl class="album-details">
 
-</main>
+                    <div class="detail">
+                        <dt>Artist</dt>
+                        <dd id="album-artist"></dd>
+                    </div>
+
+                    <div class="detail">
+                        <dt>Utgitt</dt>
+                        <dd id="album-year"></dd>
+                    </div>
+
+                    <div class="detail">
+                        <dt>Sjanger</dt>
+                        <dd id="album-genre"></dd>
+                    </div>
+
+                </dl>
+
+            </article>
+
+        </section>
+
+
+        <section id="error-message" class="error-message" hidden>
+            <h2>Noe gikk galt</h2>
+            <p>Musikkdataene kunne ikke lastes inn.</p>
+        </section>
 
     </main>
+
+
+    <footer>
+        <p>Musikkbibliotek</p>
+    </footer>
+
 
     <script src="script.js"></script>
 
