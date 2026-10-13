@@ -5,5 +5,33 @@
         "year": 1986,
         "genre": "Metal",
         "image":"images/Metallica_-_Master_of_Puppets_cover.jpg"
+    },
+    {
+        "artist": "Iron Maiden",
+        "album": "The Number of the Beast",
+        "year": 1982,
+        "genre": "Metal",
+        "image":"images/notb.jpg"
+    },
+    {
+        "artist":"Pink Floyd",
+        "album":"Animals",
+        "year":1977,
+        "genre":"Progressive Rock",
+        "image":"images/Animals.jpg"
+    },
+    {
+        "artist":"Pink Floyd",
+        "album":"Meddle",
+        "year":1971,
+        "genre":"Progressive Rock",
+        "image":"images/meddle.webp"
+    },
+    {
+        "artist":"Linkin Park",
+        "album":"Meteora",
+        "year":2003,
+        "genre":"Nu Metal",
+        "image":"images/meteora.jpg"
     }
 ]

@@ -34,11 +34,13 @@ searchInput.addEventListener("input", () => {
         return;
     }
 
-    // Finn album som passer med søket
-    const results = music.filter(album =>
-        album.album.toLowerCase().includes(searchText) ||
-        album.artist.toLowerCase().includes(searchText)
-    );
+   const results = music.filter(album => {
+    const albumWords = album.album.toLowerCase().split(" ");
+    const artistWords = album.artist.toLowerCase().split(" ");
+
+    return albumWords.some(word => word.startsWith(searchText)) ||
+           artistWords.some(word => word.startsWith(searchText));
+});
 
     showSearchResults(results);
 });
