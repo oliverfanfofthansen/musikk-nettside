@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="no">
+<html lang="nb">
 
 <head>
     <meta charset="UTF-8">
@@ -23,7 +23,7 @@
             <h1>Finn et album</h1>
 
             <p class="intro">
-                Søk etter album eller artist for å finne musikk i samlingen.
+                Søk etter album, artist eller sjanger for å finne musikk i samlingen.
             </p>
         </div>
     </header>
@@ -38,7 +38,7 @@
             </h2>
 
             <label for="search">
-                Søk etter album eller artist
+                Søk etter album, artist eller sjanger
             </label>
 
             <div class="search-container">
@@ -46,14 +46,19 @@
                 <input
                     id="search"
                     type="search"
-                    placeholder="Søk på enten ett album eller artist"
+                    placeholder="Laster inn musikk …"
                     autocomplete="off"
+                    role="combobox"
+                    aria-expanded="false"
+                    aria-controls="music-list"
+                    aria-autocomplete="list"
+                    disabled
                 >
 
                 <ul
                     id="music-list"
+                    role="listbox"
                     aria-label="Søkeresultater"
-                    aria-live="polite"
                     hidden
                 ></ul>
 
@@ -72,6 +77,8 @@
                     class="album-image"
                     src=""
                     alt=""
+                    width="400"
+                    height="400"
                 >
             </div>
 
@@ -115,7 +122,7 @@
 
 
     <footer>
-        <p>Musikkbibliotek</p>
+        <p>Laget av Oliver Fantoft Hansen for Databehandling og informasjonssystemer</p>
     </footer>
 
 

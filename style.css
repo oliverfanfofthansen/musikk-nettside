@@ -203,37 +203,34 @@ main {
     margin: 0;
 }
 
-#music-list button {
+#music-list [role="option"] {
     display: flex;
-
     align-items: center;
     justify-content: space-between;
-
     gap: 15px;
 
-    width: 100%;
-
     padding: 14px 15px;
-
-    border: 0;
     border-radius: var(--radius-small);
 
-    background: transparent;
-
     color: var(--text);
-
-    font-family: inherit;
-
     cursor: pointer;
-
-    text-align: left;
 }
 
-#music-list button:hover,
-#music-list button:focus-visible {
-    outline: none;
-
+#music-list [role="option"]:hover,
+#music-list [role="option"][aria-selected="true"] {
     background-color: var(--surface-light);
+}
+
+mark {
+    background-color: rgba(139, 124, 255, 0.3);
+    color: inherit;
+    border-radius: 3px;
+    padding: 0 1px;
+}
+
+#search:disabled {
+    opacity: 0.6;
+    cursor: wait;
 }
 
 .result-main {
