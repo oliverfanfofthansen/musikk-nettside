@@ -1,37 +1,142 @@
 [
     {
         "artist": "Metallica",
-        "album": "Master of puppets",
+        "album": "Master of Puppets",
         "year": 1986,
         "genre": "Metal",
-        "image":"images/Metallica_-_Master_of_Puppets_cover.jpg"
+        "image": "images/Metallica_-_Master_of_Puppets_cover.jpg"
     },
     {
         "artist": "Iron Maiden",
         "album": "The Number of the Beast",
         "year": 1982,
         "genre": "Metal",
-        "image":"images/notb.jpg"
+        "image": "images/notb.jpg"
     },
     {
-        "artist":"Pink Floyd",
-        "album":"Animals",
-        "year":1977,
-        "genre":"Progressive Rock",
-        "image":"images/Animals.jpg"
+        "artist": "Pink Floyd",
+        "album": "Animals",
+        "year": 1977,
+        "genre": "Progressive Rock",
+        "image": "images/animals.jpg"
     },
     {
-        "artist":"Pink Floyd",
-        "album":"Meddle",
-        "year":1971,
-        "genre":"Progressive Rock",
-        "image":"images/meddle.webp"
+        "artist": "Pink Floyd",
+        "album": "Meddle",
+        "year": 1971,
+        "genre": "Progressive Rock",
+        "image": "images/meddle.webp"
     },
     {
-        "artist":"Linkin Park",
-        "album":"Meteora",
-        "year":2003,
-        "genre":"Nu Metal",
-        "image":"images/meteora.jpg"
+        "artist": "Linkin Park",
+        "album": "Meteora",
+        "year": 2003,
+        "genre": "Nu Metal",
+        "image": "images/meteora.jpg"
+    },
+    {
+        "artist": "King Crimson",
+        "album": "In the Court of the Crimson King",
+        "year": 1969,
+        "genre": "Progressive Rock",
+        "image": "images/in_the_Court_of_THE_CRIMSON_King.jpeg"
+    },
+    {
+        "artist": "Black Sabbath",
+        "album": "Paranoid",
+        "year": 1970,
+        "genre": "Metal",
+        "image": "images/Black_Sabbath_-_Paranoid.jpg"
+    },
+    {
+        "artist": "Led Zeppelin",
+        "album": "Led Zeppelin IV",
+        "year": 1971,
+        "genre": "Hard Rock",
+        "image": "images/Zeppelin_IV.jpg"
+    },
+    {
+        "artist": "Deep Purple",
+        "album": "Machine Head",
+        "year": 1972,
+        "genre": "Hard Rock",
+        "image": "images/Machine_Head_album_cover.jpg"
+    },
+    {
+        "artist": "Pink Floyd",
+        "album": "The Dark Side of the Moon",
+        "year": 1973,
+        "genre": "Progressive Rock",
+        "image": "images/dsotm.png"
+    },
+    {
+        "artist": "Rush",
+        "album": "2112",
+        "year": 1976,
+        "genre": "Progressive Rock",
+        "image": "images/2112.webp"
+    },
+    {
+        "artist": "AC/DC",
+        "album": "Back in Black",
+        "year": 1980,
+        "genre": "Hard Rock",
+        "image": "images/ACDC_Back_in_Black.png"
+    },
+    {
+        "artist": "Judas Priest",
+        "album": "British Steel",
+        "year": 1980,
+        "genre": "Metal",
+        "image": "images/Judas_Priest_British_Steel.jpg"
+    },
+    {
+        "artist": "Megadeth",
+        "album": "Rust in Peace",
+        "year": 1990,
+        "genre": "Metal",
+        "image": "images/Megadeth-RustInPeace.jpg"
+    },
+    {
+        "artist": "Nirvana",
+        "album": "Nevermind",
+        "year": 1991,
+        "genre": "Grunge",
+        "image": "images/nevermind.png"
+    },
+    {
+        "artist": "Pantera",
+        "album": "Vulgar Display of Power",
+        "year": 1992,
+        "genre": "Metal",
+        "image": "images/vulgar_display_of_power.webp"
+    },
+    {
+        "artist": "Slipknot",
+        "album": "Slipknot",
+        "year": 1999,
+        "genre": "Nu Metal",
+        "image": "images/slipknot.jpg"
+    },
+    {
+        "artist": "Linkin Park",
+        "album": "Hybrid Theory",
+        "year": 2000,
+        "genre": "Nu Metal",
+        "image": "images/Linkin_Park_Hybrid_Theory_Album_Cover.jpg"
+    },
+    {
+        "artist": "Tool",
+        "album": "Lateralus",
+        "year": 2001,
+        "genre": "Progressive Metal",
+        "image": "images/Tool_-_Lateralus.jpg"
+    },
+    {
+        "artist": "System of a Down",
+        "album": "Toxicity",
+        "year": 2001,
+        "genre": "Nu Metal",
+        "image": "images/SystemofaDownToxicityalbumcover.jpg"
     }
 ]

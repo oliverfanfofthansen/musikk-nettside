@@ -23,7 +23,7 @@
             <h1>Finn et album</h1>
 
             <p class="intro">
-                Søk etter album, artist eller sjanger for å finne musikk i samlingen.
+                Søk etter album, artist eller sjanger, eller velg et album fra listen under.
             </p>
         </div>
     </header>
@@ -113,6 +113,32 @@
         </section>
 
 
+        <section class="album-library" aria-labelledby="library-heading">
+
+            <div class="library-header">
+
+                <h2 id="library-heading">Alle album</h2>
+
+                <div class="sort-control">
+                    <label for="sort">Sorter etter</label>
+
+                    <select id="sort">
+                        <option value="album">Album (A–Å)</option>
+                        <option value="artist">Artist (A–Å)</option>
+                        <option value="year-asc">Årstall (eldst først)</option>
+                        <option value="year-desc">Årstall (nyest først)</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <ul id="album-grid" class="album-grid"></ul>
+
+            <p id="sort-status" class="visually-hidden" aria-live="polite"></p>
+
+        </section>
+
+
         <section id="error-message" class="error-message" hidden>
             <h2>Noe gikk galt</h2>
             <p>Musikkdataene kunne ikke lastes inn.</p>
@@ -122,7 +148,7 @@
 
 
     <footer>
-        <p>Laget av Oliver Fantoft Hansen for Databehandling og informasjonssystemer</p>
+        <p>Musikkbibliotek</p>
     </footer>
 
 

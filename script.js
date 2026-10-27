@@ -1,6 +1,7 @@
 let music = [];
 let currentResults = [];
 let activeIndex = -1;
+let selectedKey = null;
 
 const searchInput = document.getElementById("search");
 const musicList = document.getElementById("music-list");
@@ -13,7 +14,14 @@ const albumArtist = document.getElementById("album-artist");
 const albumYear = document.getElementById("album-year");
 const albumGenre = document.getElementById("album-genre");
 
+const albumGrid = document.getElementById("album-grid");
+const sortSelect = document.getElementById("sort");
+const sortStatus = document.getElementById("sort-status");
+
 const errorMessage = document.getElementById("error-message");
+
+// Sorterer norske bokstaver riktig (æ, ø og å kommer sist i alfabetet)
+const collator = new Intl.Collator("nb");
 
 /* Bilde som vises hvis albumcoveret ikke finnes (ligger inne i koden, så det kan ikke feile) */
 const PLACEHOLDER_IMAGE =
@@ -38,6 +46,8 @@ async function loadMusic() {
 
         music = await response.json();
 
+        renderAlbumGrid();
+
         // Søkefeltet er låst til dataene er klare
         searchInput.disabled = false;
         searchInput.placeholder = "Søk på album, artist eller sjanger";
@@ -48,6 +58,132 @@ async function loadMusic() {
 }
 
 loadMusic();
+
+
+/* ---------- SORTERING ---------- */
+
+// "The Number of the Beast" skal sorteres under N, ikke T
+function sortTitle(title) {
+    return title.replace(/^the\s+/i, "");
+}
+
+// Returnerer en sortert kopi, slik at originalen (music) ikke endres
+function sortAlbums(list, mode) {
+    const sorted = [...list];
+
+    sorted.sort((a, b) => {
+        switch (mode) {
+
+            case "artist":
+                return (
+                    collator.compare(sortTitle(a.artist), sortTitle(b.artist)) ||
+                    a.year - b.year
+                );
+
+            case "year-asc":
+                return (
+                    a.year - b.year ||
+                    collator.compare(sortTitle(a.album), sortTitle(b.album))
+                );
+
+            case "year-desc":
+                return (
+                    b.year - a.year ||
+                    collator.compare(sortTitle(a.album), sortTitle(b.album))
+                );
+
+            default:
+                return collator.compare(sortTitle(a.album), sortTitle(b.album));
+        }
+    });
+
+    return sorted;
+}
+
+sortSelect.addEventListener("change", () => {
+    renderAlbumGrid();
+
+    sortStatus.textContent =
+        "Sortert: " + sortSelect.selectedOptions[0].textContent;
+});
+
+
+/* ---------- LISTE MED ALLE ALBUM ---------- */
+
+// Unik nøkkel for hvert album, brukt til å markere valgt album i listen
+function albumKey(album) {
+    return album.artist + "|" + album.album;
+}
+
+function renderAlbumGrid() {
+    albumGrid.innerHTML = "";
+
+    sortAlbums(music, sortSelect.value).forEach(album => {
+        const li = document.createElement("li");
+
+        const button = document.createElement("button");
+        button.type = "button";
+        button.classList.add("album-card");
+        button.dataset.key = albumKey(album);
+
+        // Tom alt-tekst: bildet er dekorativt, siden tittel og artist står som tekst ved siden av
+        const cover = document.createElement("img");
+        cover.classList.add("album-card-cover");
+        cover.alt = "";
+        cover.width = 200;
+        cover.height = 200;
+        cover.loading = "lazy";
+        cover.addEventListener(
+            "error",
+            () => { cover.src = PLACEHOLDER_IMAGE; },
+            { once: true }
+        );
+        cover.src = album.image;
+
+        const title = document.createElement("span");
+        title.classList.add("album-card-title");
+        title.textContent = album.album;
+
+        const meta = document.createElement("span");
+        meta.classList.add("album-card-meta");
+        meta.textContent = album.artist + " · " + album.year;
+
+        button.append(cover, title, meta);
+
+        button.addEventListener("click", () => {
+            showAlbum(album);
+            scrollToAlbum();
+        });
+
+        li.appendChild(button);
+        albumGrid.appendChild(li);
+    });
+
+    markSelected();
+}
+
+// Markerer albumet som vises akkurat nå
+function markSelected() {
+    albumGrid.querySelectorAll(".album-card").forEach(card => {
+        if (card.dataset.key === selectedKey) {
+            card.setAttribute("aria-current", "true");
+        } else {
+            card.removeAttribute("aria-current");
+        }
+    });
+}
+
+// Ruller opp til albumet, men uten animasjon hvis brukeren har bedt om det
+function scrollToAlbum() {
+    const reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    albumInfo.scrollIntoView({
+        behavior: reduceMotion ? "auto" : "smooth",
+        block: "start"
+    });
+}
 
 
 /* ---------- SØK ---------- */
@@ -77,11 +213,10 @@ function updateResults() {
         return;
     }
 
-    const results = music
-        .filter(album => matches(album, terms))
-        .sort((a, b) =>
-            a.artist.localeCompare(b.artist, "nb") || a.year - b.year
-        );
+    const results = sortAlbums(
+        music.filter(album => matches(album, terms)),
+        sortSelect.value
+    );
 
     showSearchResults(results, terms);
 }
@@ -277,6 +412,9 @@ function showAlbum(album) {
         "Albumcover for " + album.album + " av " + album.artist;
 
     searchInput.value = album.album;
+
+    selectedKey = albumKey(album);
+    markSelected();
 
     closeList();
 
