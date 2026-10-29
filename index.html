@@ -1,90 +1,159 @@
 <!DOCTYPE html>
 <html lang="nb">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#101014">
-    <meta name="description" content="Oppdag album fra rock, metal og elektronisk musikk. Utforsk samlingen og finn din neste favoritt.">
-    <title>Musikkbibliotek — finn din neste favoritt</title>
+
+    <meta
+        name="description"
+        content="Et musikkbibliotek hvor du kan søke etter album og se informasjon om dem."
+    >
+
+    <title>Musikkbibliotek</title>
+
     <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
 </head>
+
 <body>
-    <a class="skip-link" href="#collection">Hopp til albumsamlingen</a>
-    <header class="site-header page-width">
-        <a class="brand" href="./" aria-label="Musikkbibliotek, forsiden"><span class="brand-icon" aria-hidden="true">♫</span> musikkbibliotek<span class="brand-dot">.</span></a>
-        <a class="header-link" href="#collection">Utforsk samlingen <span aria-hidden="true">↗</span></a>
+
+    <header class="site-header">
+        <div class="header-content">
+            <p class="eyebrow">MUSIKKBIBLIOTEK</p>
+            <h1>Finn et album</h1>
+
+            <p class="intro">
+                Søk etter album, artist eller sjanger, eller velg et album fra listen under.
+            </p>
+        </div>
     </header>
-    <main class="page-width">
-        <section class="hero" aria-labelledby="hero-heading">
-            <div class="hero-copy">
-                <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> GODE ALBUM. STORE OPPLEVELSER.</p>
-                <h1 id="hero-heading">Neste favoritt<br>venter <span>på deg.</span></h1>
-                <p class="intro">Fra tunge riff til nye lydlandskap. Bla gjennom samlingen og finn et album du vil høre fra start til slutt.</p>
-                <div class="hero-actions">
-                    <a class="button button-primary" href="#collection">Finn et album <span aria-hidden="true">↓</span></a>
-                    <button id="random-album" class="button button-secondary" type="button" disabled><span aria-hidden="true">⤨</span> Overrask meg</button>
-                </div>
-                <p id="collection-summary" class="collection-summary">Laster inn samlingen …</p>
+
+
+    <main>
+
+        <section class="search-section" aria-labelledby="search-heading">
+
+            <h2 id="search-heading" class="visually-hidden">
+                Søk i musikkbiblioteket
+            </h2>
+
+            <label for="search">
+                Søk etter album, artist eller sjanger
+            </label>
+
+            <div class="search-container">
+
+                <input
+                    id="search"
+                    type="search"
+                    placeholder="Laster inn musikk …"
+                    autocomplete="off"
+                    role="combobox"
+                    aria-expanded="false"
+                    aria-controls="music-list"
+                    aria-autocomplete="list"
+                    disabled
+                >
+
+                <ul
+                    id="music-list"
+                    role="listbox"
+                    aria-label="Søkeresultater"
+                    hidden
+                ></ul>
+
             </div>
-            <div class="hero-art" aria-hidden="true">
-                <div class="vinyl"><div class="vinyl-label">SIDE A<br><span>33⅓ RPM</span></div></div>
-                <img id="hero-back-cover" class="hero-cover hero-cover-back" src="images/animals.jpg" alt="" width="340" height="340">
-                <img id="hero-front-cover" class="hero-cover hero-cover-front" src="images/Metallica_-_Master_of_Puppets_cover.jpg" alt="" width="340" height="340">
-                <div class="hero-caption"><span class="status-dot"></span> FINN NOE DU IKKE VISSTE DU LIKTE</div>
-            </div>
+
+            <p id="search-status" class="search-status" aria-live="polite"></p>
+
         </section>
 
-        <section id="collection" class="collection" aria-labelledby="collection-heading" aria-busy="true">
-            <div class="section-heading">
-                <div><p class="eyebrow">DIN NESTE LYDOPPLEVELSE</p><h2 id="collection-heading">Utforsk samlingen<span class="brand-dot">.</span></h2></div>
-                <p id="total-count" class="total-count"></p>
+
+        <section id="album-info" class="album-info" hidden>
+
+            <div class="album-cover-container">
+                <img
+                    id="album-image"
+                    class="album-image"
+                    src=""
+                    alt=""
+                    width="400"
+                    height="400"
+                >
             </div>
-            <div class="toolbar">
-                <div class="search-container">
-                    <label class="visually-hidden" for="search">Søk etter album, artist, sjanger eller år</label>
-                    <span class="search-icon" aria-hidden="true">⌕</span>
-                    <input id="search" type="search" placeholder="Søk etter album, artist, sjanger eller år …" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="music-list" aria-autocomplete="list" disabled>
-                    <!-- Editable combobox popup with highlighted album and artist text. -->
-                    <!-- html-validate-disable-next prefer-native-element -->
-                    <ul id="music-list" role="listbox" aria-label="Søkeresultater" hidden></ul>
-                </div>
-                <div class="select-control"><label for="decade">Tiår</label><select id="decade" disabled><option value="all">Alle tiår</option></select></div>
-                <div class="select-control"><label for="sort">Sorter</label><select id="sort" disabled><option value="collection">Utvalgt rekkefølge</option><option value="title">Album A–Å</option><option value="artist">Artist A–Å</option><option value="newest">Nyeste først</option><option value="oldest">Eldste først</option></select></div>
-            </div>
-            <div id="genre-filters" class="genre-filters" role="group" aria-label="Filtrer etter sjanger"></div>
-            <div class="results-heading">
-                <p id="search-status" role="status" aria-live="polite">Henter album …</p>
-                <button id="reset-filters" class="text-button" type="button" hidden>Nullstill filtre <span aria-hidden="true">↺</span></button>
-            </div>
-            <ul id="album-grid" class="album-grid"></ul>
-            <p id="sort-status" class="visually-hidden" role="status" aria-live="polite"></p>
-            <div id="empty-state" class="empty-state" hidden><span aria-hidden="true">⌕</span><h3>Ingen album funnet</h3><p>Prøv et annet søkeord eller fjern noen filtre.</p><button id="empty-reset" class="button button-secondary" type="button">Vis alle album</button></div>
-            <div id="error-message" class="error-message" role="alert" hidden><h3>Samlingen kunne ikke lastes inn</h3><p id="error-detail">Kontroller tilkoblingen og prøv igjen.</p><button id="retry" class="button button-secondary" type="button">Prøv igjen</button></div>
-            <noscript><p class="error-message">Aktiver JavaScript for å utforske albumsamlingen.</p></noscript>
-        </section>
-    </main>
-    <footer class="page-width">
-        <a class="brand footer-brand" href="./">♫ musikkbibliotek<span class="brand-dot">.</span></a>
-        <p>Laget av Oliver Fantoft Hansen<br><span>Databehandling og informasjonssystemer</span></p>
-        <a href="#hero-heading">Til toppen ↑</a>
-    </footer>
-    <dialog id="album-dialog" aria-labelledby="album-title" aria-describedby="album-description">
-        <button id="close-dialog" class="close-dialog" type="button" aria-label="Lukk albumdetaljer" autofocus>×</button>
-        <div class="dialog-layout">
-            <img id="album-image" class="dialog-cover" src="images/Metallica_-_Master_of_Puppets_cover.jpg" alt="" width="480" height="480">
+
+
             <article class="album-data">
-                <p class="eyebrow">ET ALBUM Å BLI KJENT MED</p>
-                <h2 id="album-title">Albumdetaljer</h2><p id="album-artist" class="dialog-artist"></p>
-                <div id="album-genres" class="album-genres"></div>
-                <p id="album-description" class="album-description"></p>
+
+                <p class="album-label">ALBUM</p>
+
+                <h2 id="album-title"></h2>
+
                 <dl class="album-details">
-                    <div><dt>Utgitt</dt><dd id="album-year"></dd></div>
-                    <div><dt>Artist</dt><dd id="album-artist-detail"></dd></div>
-                    <div><dt>Format</dt><dd>Studioalbum</dd></div>
+
+                    <div class="detail">
+                        <dt>Artist</dt>
+                        <dd id="album-artist"></dd>
+                    </div>
+
+                    <div class="detail">
+                        <dt>Utgitt</dt>
+                        <dd id="album-year"></dd>
+                    </div>
+
+                    <div class="detail">
+                        <dt>Sjanger</dt>
+                        <dd id="album-genre"></dd>
+                    </div>
+
                 </dl>
+
             </article>
-        </div>
-    </dialog>
+
+        </section>
+
+
+        <section class="album-library" aria-labelledby="library-heading">
+
+            <div class="library-header">
+
+                <h2 id="library-heading">Alle album</h2>
+
+                <div class="sort-control">
+                    <label for="sort">Sorter etter</label>
+
+                    <select id="sort">
+                        <option value="album">Album (A–Å)</option>
+                        <option value="artist">Artist (A–Å)</option>
+                        <option value="year-asc">Årstall (eldst først)</option>
+                        <option value="year-desc">Årstall (nyest først)</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <ul id="album-grid" class="album-grid"></ul>
+
+            <p id="sort-status" class="visually-hidden" aria-live="polite"></p>
+
+        </section>
+
+
+        <section id="error-message" class="error-message" hidden>
+            <h2>Noe gikk galt</h2>
+            <p>Musikkdataene kunne ikke lastes inn.</p>
+        </section>
+
+    </main>
+
+
+    <footer>
+        <p>Musikkbibliotek</p>
+    </footer>
+
+
+    <script src="script.js"></script>
+
 </body>
+
 </html>

@@ -1,913 +1,142 @@
-{
-  "schemaVersion": 1,
-  "collection": {
-    "title": "Musikkbibliotek",
-    "featuredAlbumId": "master-of-puppets"
-  },
-  "artists": [
+[
     {
-      "id": "metallica",
-      "name": "Metallica"
+        "artist": "Metallica",
+        "album": "Master of Puppets",
+        "year": 1986,
+        "genre": "Metal",
+        "image": "images/Metallica_-_Master_of_Puppets_cover.jpg"
     },
     {
-      "id": "iron-maiden",
-      "name": "Iron Maiden"
+        "artist": "Iron Maiden",
+        "album": "The Number of the Beast",
+        "year": 1982,
+        "genre": "Metal",
+        "image": "images/notb.jpg"
     },
     {
-      "id": "pink-floyd",
-      "name": "Pink Floyd"
+        "artist": "Pink Floyd",
+        "album": "Animals",
+        "year": 1977,
+        "genre": "Progressive Rock",
+        "image": "images/animals.jpg"
     },
     {
-      "id": "linkin-park",
-      "name": "Linkin Park"
+        "artist": "Pink Floyd",
+        "album": "Meddle",
+        "year": 1971,
+        "genre": "Progressive Rock",
+        "image": "images/meddle.webp"
     },
     {
-      "id": "nirvana",
-      "name": "Nirvana"
+        "artist": "Linkin Park",
+        "album": "Meteora",
+        "year": 2003,
+        "genre": "Nu Metal",
+        "image": "images/meteora.jpg"
     },
     {
-      "id": "radiohead",
-      "name": "Radiohead"
+        "artist": "King Crimson",
+        "album": "In the Court of the Crimson King",
+        "year": 1969,
+        "genre": "Progressive Rock",
+        "image": "images/in_the_Court_of_THE_CRIMSON_King.jpeg"
     },
     {
-      "id": "fleetwood-mac",
-      "name": "Fleetwood Mac"
+        "artist": "Black Sabbath",
+        "album": "Paranoid",
+        "year": 1970,
+        "genre": "Metal",
+        "image": "images/Black_Sabbath_-_Paranoid.jpg"
     },
     {
-      "id": "ac-dc",
-      "name": "AC/DC"
+        "artist": "Led Zeppelin",
+        "album": "Led Zeppelin IV",
+        "year": 1971,
+        "genre": "Hard Rock",
+        "image": "images/Zeppelin_IV.jpg"
     },
     {
-      "id": "guns-n-roses",
-      "name": "Guns N’ Roses"
+        "artist": "Deep Purple",
+        "album": "Machine Head",
+        "year": 1972,
+        "genre": "Hard Rock",
+        "image": "images/Machine_Head_album_cover.jpg"
     },
     {
-      "id": "daft-punk",
-      "name": "Daft Punk"
+        "artist": "Pink Floyd",
+        "album": "The Dark Side of the Moon",
+        "year": 1973,
+        "genre": "Progressive Rock",
+        "image": "images/dsotm.png"
     },
     {
-      "id": "the-beatles",
-      "name": "The Beatles"
+        "artist": "Rush",
+        "album": "2112",
+        "year": 1976,
+        "genre": "Progressive Rock",
+        "image": "images/2112.webp"
     },
     {
-      "id": "queen",
-      "name": "Queen"
+        "artist": "AC/DC",
+        "album": "Back in Black",
+        "year": 1980,
+        "genre": "Hard Rock",
+        "image": "images/ACDC_Back_in_Black.png"
     },
     {
-      "id": "led-zeppelin",
-      "name": "Led Zeppelin"
+        "artist": "Judas Priest",
+        "album": "British Steel",
+        "year": 1980,
+        "genre": "Metal",
+        "image": "images/Judas_Priest_British_Steel.jpg"
     },
     {
-      "id": "black-sabbath",
-      "name": "Black Sabbath"
+        "artist": "Megadeth",
+        "album": "Rust in Peace",
+        "year": 1990,
+        "genre": "Metal",
+        "image": "images/Megadeth-RustInPeace.jpg"
     },
     {
-      "id": "tool",
-      "name": "TOOL"
+        "artist": "Nirvana",
+        "album": "Nevermind",
+        "year": 1991,
+        "genre": "Grunge",
+        "image": "images/nevermind.png"
     },
     {
-      "id": "muse",
-      "name": "Muse"
+        "artist": "Pantera",
+        "album": "Vulgar Display of Power",
+        "year": 1992,
+        "genre": "Metal",
+        "image": "images/vulgar_display_of_power.webp"
     },
     {
-      "id": "foo-fighters",
-      "name": "Foo Fighters"
+        "artist": "Slipknot",
+        "album": "Slipknot",
+        "year": 1999,
+        "genre": "Nu Metal",
+        "image": "images/slipknot.jpg"
     },
     {
-      "id": "system-of-a-down",
-      "name": "System of a Down"
+        "artist": "Linkin Park",
+        "album": "Hybrid Theory",
+        "year": 2000,
+        "genre": "Nu Metal",
+        "image": "images/Linkin_Park_Hybrid_Theory_Album_Cover.jpg"
     },
     {
-      "id": "soundgarden",
-      "name": "Soundgarden"
+        "artist": "Tool",
+        "album": "Lateralus",
+        "year": 2001,
+        "genre": "Progressive Metal",
+        "image": "images/Tool_-_Lateralus.jpg"
     },
     {
-      "id": "alice-in-chains",
-      "name": "Alice In Chains"
-    },
-    {
-      "id": "deftones",
-      "name": "Deftones"
-    },
-    {
-      "id": "oasis",
-      "name": "Oasis"
-    },
-    {
-      "id": "green-day",
-      "name": "Green Day"
-    },
-    {
-      "id": "king-crimson",
-      "name": "King Crimson"
-    },
-    {
-      "id": "deep-purple",
-      "name": "Deep Purple"
-    },
-    {
-      "id": "rush",
-      "name": "Rush"
-    },
-    {
-      "id": "judas-priest",
-      "name": "Judas Priest"
-    },
-    {
-      "id": "megadeth",
-      "name": "Megadeth"
-    },
-    {
-      "id": "pantera",
-      "name": "Pantera"
-    },
-    {
-      "id": "slipknot",
-      "name": "Slipknot"
+        "artist": "System of a Down",
+        "album": "Toxicity",
+        "year": 2001,
+        "genre": "Nu Metal",
+        "image": "images/SystemofaDownToxicityalbumcover.jpg"
     }
-  ],
-  "genres": [
-    {
-      "id": "metal",
-      "name": "Metal"
-    },
-    {
-      "id": "rock",
-      "name": "Rock"
-    },
-    {
-      "id": "progressive-rock",
-      "name": "Progressiv rock"
-    },
-    {
-      "id": "nu-metal",
-      "name": "Nu metal"
-    },
-    {
-      "id": "alternative-rock",
-      "name": "Alternativ rock"
-    },
-    {
-      "id": "grunge",
-      "name": "Grunge"
-    },
-    {
-      "id": "electronic",
-      "name": "Elektronisk"
-    },
-    {
-      "id": "pop-rock",
-      "name": "Poprock"
-    },
-    {
-      "id": "hard-rock",
-      "name": "Hardrock"
-    },
-    {
-      "id": "progressive-metal",
-      "name": "Progressiv metal"
-    }
-  ],
-  "albums": [
-    {
-      "id": "master-of-puppets",
-      "title": "Master of Puppets",
-      "artistId": "metallica",
-      "year": 1986,
-      "genreIds": [
-        "metal"
-      ],
-      "cover": {
-        "src": "images/Metallica_-_Master_of_Puppets_cover.jpg"
-      },
-      "description": "Presise riff, lange komposisjoner og kompromissløs energi. Et album for deg som vil dykke ned i thrash metal."
-    },
-    {
-      "id": "the-number-of-the-beast",
-      "title": "The Number of the Beast",
-      "artistId": "iron-maiden",
-      "year": 1982,
-      "genreIds": [
-        "metal"
-      ],
-      "cover": {
-        "src": "images/notb.jpg"
-      },
-      "description": "Galopperende bass, harmoniske gitarer og Bruce Dickinsons store vokal. Britisk heavy metal med dramatiske fortellinger."
-    },
-    {
-      "id": "animals",
-      "title": "Animals",
-      "artistId": "pink-floyd",
-      "year": 1977,
-      "genreIds": [
-        "progressive-rock",
-        "rock"
-      ],
-      "cover": {
-        "src": "images/animals.jpg"
-      },
-      "description": "Mørk, samfunnskritisk progressiv rock med lange instrumentale partier. Sett av tid og la låtene få bygge seg opp."
-    },
-    {
-      "id": "meddle",
-      "title": "Meddle",
-      "artistId": "pink-floyd",
-      "year": 1971,
-      "genreIds": [
-        "progressive-rock",
-        "rock"
-      ],
-      "cover": {
-        "src": "images/meddle.webp"
-      },
-      "description": "Fra det drivende åpningssporet til den lange reisen i «Echoes». Et atmosfærisk møte mellom psykedelisk og progressiv rock."
-    },
-    {
-      "id": "meteora",
-      "title": "Meteora",
-      "artistId": "linkin-park",
-      "year": 2003,
-      "genreIds": [
-        "nu-metal",
-        "metal"
-      ],
-      "cover": {
-        "src": "images/meteora.jpg"
-      },
-      "description": "Rap, elektroniske teksturer og tunge gitarer møter store refrenger. Kompakt og følelsesladet fra første spor."
-    },
-    {
-      "id": "ride-the-lightning",
-      "title": "Ride the Lightning",
-      "artistId": "metallica",
-      "year": 1984,
-      "genreIds": [
-        "metal"
-      ],
-      "cover": {
-        "src": "images/ride-the-lightning.jpg",
-        "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/1d/7d/88/1d7d88ea-3bfd-9f20-2c86-630a32aac634/dj.mapicmzf.png/600x600bb.jpg",
-        "source": "Apple Music / iTunes"
-      },
-      "description": "Raske riff møter melodier og mørke stemninger. Her finner du både «Fade to Black» og «For Whom the Bell Tolls»."
-    },
-    {
-      "id": "metallica",
-      "title": "Metallica",
-      "artistId": "metallica",
-      "year": 1991,
-      "genreIds": [
-        "metal",
-        "rock"
-      ],
-      "cover": {
-        "src": "images/metallica.jpg",
-        "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/9e/80/1b/9e801b06-67fa-0990-2d15-85480ad3cd46/850007452025.png/600x600bb.jpg",
-        "source": "Apple Music / iTunes"
-      },
-      "description": "Også kjent som The Black Album. Tunge, romslige riff og store refrenger, fra «Enter Sandman» til «Nothing Else Matters»."
-    },
-    {
-      "id": "powerslave",
-      "title": "Powerslave",
-      "artistId": "iron-maiden",
-      "year": 1984,
-      "genreIds": [
-        "metal"
-      ],
-      "cover": {
-        "src": "images/powerslave.jpg",
-        "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/2f/8a/c3/2f8ac34f-9e53-e4d3-c0be-195dee1a44ff/0881034134462.jpg/600x600bb.jpg",
-        "source": "Apple Music / iTunes"
-      },
-      "description": "Episk heavy metal med raske gitarharmonier. Avslutningen «Rime of the Ancient Mariner» gir god plass til de store fortellingene."
-    },
-    {
-      "id": "seventh-son",
-      "title": "Seventh Son of a Seventh Son",
-      "artistId": "iron-maiden",
-      "year": 1988,
-      "genreIds": [
-        "metal",
-        "progressive-rock"
-      ],
-      "cover": {
-        "src": "images/seventh-son.jpg",
-        "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/89/e3/ce/89e3cef5-2cdb-fb65-bedd-b77460a98acd/0881034134493.jpg/600x600bb.jpg",
-        "source": "Apple Music / iTunes"
-      },
-      "description": "Et konseptalbum med synthesizere, melodiske refrenger og progressive innslag. Mystikk og heavy metal i samme spor."
-    },
-    {
-      "id": "dark-side-of-the-moon",
-      "title": "The Dark Side of the Moon",
-      "artistId": "pink-floyd",
-      "year": 1973,
-      "genreIds": [
-        "progressive-rock",
-        "rock"
-      ],
-      "cover": {
-        "src": "images/dark-side-of-the-moon.jpg",
-        "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/3e/76/b0/3e76b0e3-762b-2286-a019-8afb19cee541/886445635829.jpg/600x600bb.jpg",
-        "source": "Apple Music / iTunes",
-        "alternates": [
-          "images/dsotm.png"
-        ]
-      },
-      "description": "En sammenhengende reise gjennom tid, penger og menneskelige erfaringer. Lytt gjerne med hodetelefoner fra start til slutt."
-    },
-    {
-      "id": "wish-you-were-here",
-      "title": "Wish You Were Here",
-      "artistId": "pink-floyd",
-      "year": 1975,
-      "genreIds": [
-        "progressive-rock",
-        "rock"
-      ],
-      "cover": {
-        "src": "images/wish-you-were-here.jpg",
-        "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/aa/e0/ab/aae0ab6a-d906-a189-81bf-70b56aa43f7a/886445635843.jpg/600x600bb.jpg",
-        "source": "Apple Music / iTunes"
-      },
-      "description": "Varme gitarer, lange lydlandskap og en følelse av savn. «Shine On You Crazy Diamond» rammer inn albumet."
-    },
-    {
-      "id": "the-wall",
-      "title": "The Wall",
-      "artistId": "pink-floyd",
-      "year": 1979,
-      "genreIds": [
-        "progressive-rock",
-        "rock"
-      ],
-      "cover": {
-        "src": "images/the-wall.jpg",
-        "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/3e/17/ec/3e17ec6d-f980-c64f-19e0-a6fd8bbf0c10/886445635850.jpg/600x600bb.jpg",
-        "source": "Apple Music / iTunes"
-      },
-      "description": "En rockeopera om isolasjon, fortalt gjennom lavmælte øyeblikk og store utbrudd. Inneholder «Comfortably Numb»."
-    },
-    {
-      "id": "hybrid-theory",
-      "title": "Hybrid Theory",
-      "artistId": "linkin-park",
-      "year": 2000,
-      "genreIds": [
-        "nu-metal",
-        "metal"
-      ],
-      "cover": {
-        "src": "images/hybrid-theory.jpg",
-        "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Features115/v4/f0/31/b2/f031b2b2-bcf0-6102-426f-e0b2c7437415/dj.vrgpwamf.jpg/600x600bb.jpg",
-        "source": "Apple Music / iTunes",
-        "alternates": [
-          "images/Linkin_Park_Hybrid_Theory_Album_Cover.jpg"
-        ]
-      },
-      "description": "Et intenst møte mellom rap, rock og elektronikk. Vekslingen mellom Mike Shinoda og Chester Bennington gir låtene særpreg."
-    },
-    {
-      "id": "minutes-to-midnight",
-      "title": "Minutes to Midnight",
-      "artistId": "linkin-park",
-      "year": 2007,
-      "genreIds": [
-        "alternative-rock",
-        "rock"
-      ],
-      "cover": {
-        "src": "images/minutes-to-midnight.jpg",
-        "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/b9/23/32/b92332a6-51d1-0420-96b2-29858b73efe5/093624869610.jpg/600x600bb.jpg",
-        "source": "Apple Music / iTunes"
-      },
-      "description": "Linkin Park åpner lydbildet med mer alternativ rock og roligere partier. Et album med både sårbarhet og kraft."
-    },
-    {
-      "id": "nevermind",
-      "title": "Nevermind",
-      "artistId": "nirvana",
-      "year": 1991,
-      "genreIds": [
-        "grunge",
-        "alternative-rock"
-      ],
-      "cover": {
-        "src": "images/nevermind.jpg",
-        "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/95/fd/b9/95fdb9b2-6d2b-92a6-97f2-51c1a6d77f1a/00602527874609.rgb.jpg/600x600bb.jpg",
-        "source": "Apple Music / iTunes",
-        "alternates": [
-          "images/nevermind.png"
-        ]
-      },
-      "description": "Forvrengte gitarer og fengende melodier i konstant spenning. Fra det eksplosive «Smells Like Teen Spirit» til stillere øyeblikk."
-    },
-    {
-      "id": "in-utero",
-      "title": "In Utero",
-      "artistId": "nirvana",
-      "year": 1993,
-      "genreIds": [
-        "grunge",
-        "alternative-rock"
-      ],
-      "cover": {
-        "src": "images/in-utero.jpg",
-        "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/e3/20/03/e32003a4-99bc-1c70-40ba-001882f35dba/00602537526840.rgb.jpg/600x600bb.jpg",
-        "source": "Apple Music / iTunes"
-      },
-      "description": "Rå gitarer, skarpe kontraster og et direkte lydbilde. Nirvanas melodiske side står tett på støyen."
-    },
-    {
-      "id": "ok-computer",
-      "title": "OK Computer",
-      "artistId": "radiohead",
-      "year": 1997,
-      "genreIds": [
-        "alternative-rock",
-        "rock"
-      ],
-      "cover": {
-        "src": "images/ok-computer.jpg",
-        "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/07/60/ba/0760ba0f-148c-b18f-d0ff-169ee96f3af5/634904078164.png/600x600bb.jpg",
-        "source": "Apple Music / iTunes"
-      },
-      "description": "Gitarrock med uro, detaljer og uventede vendinger. «Paranoid Android» og «No Surprises» viser albumets spennvidde."
-    },
-    {
-      "id": "kid-a",
-      "title": "Kid A",
-      "artistId": "radiohead",
-      "year": 2000,
-      "genreIds": [
-        "electronic",
-        "alternative-rock"
-      ],
-      "cover": {
-        "src": "images/kid-a.jpg",
-        "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/bd/8e/13/bd8e1358-b367-a689-cb84-cebd0b067dc4/634904078263.png/600x600bb.jpg",
-        "source": "Apple Music / iTunes"
-      },
-      "description": "Et kjølig og drømmende lydlandskap av elektronikk, bearbeidet vokal og uvanlige rytmer. Et album å utforske i eget tempo."
-    },
-    {
-      "id": "rumours",
-      "title": "Rumours",
-      "artistId": "fleetwood-mac",
-      "year": 1977,
-      "genreIds": [
-        "pop-rock",
-        "rock"
-      ],
-      "cover": {
-        "src": "images/rumours.jpg",
-        "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/4d/13/ba/4d13bac3-d3d5-7581-2c74-034219eadf2b/081227970949.jpg/600x600bb.jpg",
-        "source": "Apple Music / iTunes"
-      },
-      "description": "Vokalharmonier, varme arrangementer og personlige tekster. Pop og rock med melodier som blir sittende."
-    },
-    {
-      "id": "back-in-black",
-      "title": "Back in Black",
-      "artistId": "ac-dc",
-      "year": 1980,
-      "genreIds": [
-        "rock",
-        "hard-rock"
-      ],
-      "cover": {
-        "src": "images/back-in-black.jpg",
-        "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/1e/14/58/1e145814-281a-58e0-3ab1-145f5d1af421/886443673441.jpg/600x600bb.jpg",
-        "source": "Apple Music / iTunes",
-        "alternates": [
-          "images/ACDC_Back_in_Black.png"
-        ]
-      },
-      "description": "Stramme trommer og bluesbaserte gitarriff. Et energisk album med plass til både groove og store allsangrefrenger."
-    },
-    {
-      "id": "appetite-for-destruction",
-      "title": "Appetite for Destruction",
-      "artistId": "guns-n-roses",
-      "year": 1987,
-      "genreIds": [
-        "rock"
-      ],
-      "cover": {
-        "src": "images/appetite-for-destruction.jpg",
-        "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/a0/4d/c4/a04dc484-03cc-02aa-fa82-5334fcb4bc16/18UMGIM24878.rgb.jpg/600x600bb.jpg",
-        "source": "Apple Music / iTunes"
-      },
-      "description": "Rufsete hardrock med bluesfølelse og melodiske gitarsoloer. Inneholder «Welcome to the Jungle» og «Sweet Child O’ Mine»."
-    },
-    {
-      "id": "discovery",
-      "title": "Discovery",
-      "artistId": "daft-punk",
-      "year": 2001,
-      "genreIds": [
-        "electronic"
-      ],
-      "cover": {
-        "src": "images/discovery.jpg",
-        "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/fd/4a/77/fd4a77db-0ebc-d043-41a2-f32fa1bb0fb4/dj.qrikkdwj.jpg/600x600bb.jpg",
-        "source": "Apple Music / iTunes"
-      },
-      "description": "Fransk house møter disco, funk og leken pop. Et fargerikt album fra «One More Time» til «Too Long»."
-    },
-    {
-      "id": "random-access-memories",
-      "title": "Random Access Memories",
-      "artistId": "daft-punk",
-      "year": 2013,
-      "genreIds": [
-        "electronic"
-      ],
-      "cover": {
-        "src": "images/random-access-memories.jpg",
-        "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/e8/43/5f/e8435ffa-b6b9-b171-40ab-4ff3959ab661/886443919266.jpg/600x600bb.jpg",
-        "source": "Apple Music / iTunes"
-      },
-      "description": "Disco, funk og elektronikk med et varmt, detaljert lydbilde. Liveinstrumenter og gjestevokalister gir albumet mange nyanser."
-    },
-    {
-      "id": "abbey-road",
-      "title": "Abbey Road",
-      "artistId": "the-beatles",
-      "year": 1969,
-      "genreIds": [
-        "pop-rock",
-        "rock"
-      ],
-      "cover": {
-        "src": "images/abbey-road.jpg",
-        "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/48/53/43/485343e3-dd6a-0034-faec-f4b6403f8108/13UMGIM63890.rgb.jpg/600x600bb.jpg",
-        "source": "Apple Music / iTunes"
-      },
-      "description": "Fra «Come Together» og «Something» til medleyen på andre halvdel. Et variert album med sterke melodier og lekne overganger."
-    },
-    {
-      "id": "and-justice-for-all",
-      "title": "...And Justice for All",
-      "artistId": "metallica",
-      "year": 1988,
-      "genreIds": [
-        "metal"
-      ],
-      "cover": {
-        "src": "images/and-justice-for-all.jpg",
-        "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/5e/a5/0b/5ea50bc9-dc60-915f-9afe-e318ed956b67/858978005837.png/600x600bb.jpg",
-        "source": "Apple Music / iTunes"
-      },
-      "description": "Tekniske riff og lange låtstrukturer preger dette mørke Metallica-albumet. Et godt valg for deg som liker å følge detaljene i gitarene."
-    },
-    {
-      "id": "somewhere-in-time",
-      "title": "Somewhere in Time",
-      "artistId": "iron-maiden",
-      "year": 1986,
-      "genreIds": [
-        "metal"
-      ],
-      "cover": {
-        "src": "images/somewhere-in-time.jpg",
-        "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music5/v4/d6/d3/7d/d6d37d53-aeb8-ea9f-2ae5-455cdfbe249d/825646129171.jpg/600x600bb.jpg",
-        "source": "Apple Music / iTunes"
-      },
-      "description": "Synthgitarer gir et futuristisk preg til Iron Maidens melodiske heavy metal. Låtene kombinerer driv, harmonier og store refrenger."
-    },
-    {
-      "id": "the-division-bell",
-      "title": "The Division Bell",
-      "artistId": "pink-floyd",
-      "year": 1994,
-      "genreIds": [
-        "progressive-rock",
-        "rock"
-      ],
-      "cover": {
-        "src": "images/the-division-bell.jpg",
-        "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/f7/47/bf/f747bf4c-6a88-c26f-9545-f0ffed0b8992/886445627572.jpg/600x600bb.jpg",
-        "source": "Apple Music / iTunes"
-      },
-      "description": "Et luftig og melodisk album med god plass til David Gilmours gitarspill. Rolige lydlandskap møter følelsesladde soloer."
-    },
-    {
-      "id": "living-things",
-      "title": "Living Things",
-      "artistId": "linkin-park",
-      "year": 2012,
-      "genreIds": [
-        "alternative-rock",
-        "electronic"
-      ],
-      "cover": {
-        "src": "images/living-things.jpg",
-        "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Features115/v4/ae/96/55/ae965544-a29d-5355-910a-1cc14dab7542/contsched.ltemslzy.jpg/600x600bb.jpg",
-        "source": "Apple Music / iTunes"
-      },
-      "description": "Elektroniske rytmer, rap og tunge gitarer veves sammen i korte, energiske låter. Et møte mellom flere sider av Linkin Parks lydbilde."
-    },
-    {
-      "id": "a-night-at-the-opera",
-      "title": "A Night at the Opera",
-      "artistId": "queen",
-      "year": 1975,
-      "genreIds": [
-        "rock"
-      ],
-      "cover": {
-        "src": "images/a-night-at-the-opera.jpg",
-        "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/dd/86/92/dd86925d-484d-8ee7-3985-ef3264214269/602527644264.jpg/600x600bb.jpg",
-        "source": "Apple Music / iTunes"
-      },
-      "description": "Teatralsk rock med vokalharmonier, store arrangementer og lekne sjangerskifter. Et variert album med både intime og storslåtte øyeblikk."
-    },
-    {
-      "id": "led-zeppelin-iv",
-      "title": "Led Zeppelin IV",
-      "artistId": "led-zeppelin",
-      "year": 1971,
-      "genreIds": [
-        "rock",
-        "hard-rock"
-      ],
-      "cover": {
-        "src": "images/led-zeppelin-iv.jpg",
-        "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/5c/15/9b/5c159b27-95ca-b9a7-84e3-28e795fffd39/dj.kvkrpptq.jpg/600x600bb.jpg",
-        "source": "Apple Music / iTunes",
-        "alternates": [
-          "images/Zeppelin_IV.jpg"
-        ]
-      },
-      "description": "Bluesbasert hardrock møter akustiske gitarer og folkemusikalske stemninger. Albumet beveger seg mellom tungt driv og roligere partier."
-    },
-    {
-      "id": "paranoid",
-      "title": "Paranoid",
-      "artistId": "black-sabbath",
-      "year": 1970,
-      "genreIds": [
-        "metal",
-        "rock"
-      ],
-      "cover": {
-        "src": "images/paranoid.jpg",
-        "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/93/74/16/93741672-cedb-1850-dcd9-113a374336d6/4050538642872.jpg/600x600bb.jpg",
-        "source": "Apple Music / iTunes",
-        "alternates": [
-          "images/Black_Sabbath_-_Paranoid.jpg"
-        ]
-      },
-      "description": "Mørke gitarriff og tunge rytmer danner et kompakt og slagkraftig album. En inngang til Black Sabbaths særegne metalunivers."
-    },
-    {
-      "id": "lateralus",
-      "title": "Lateralus",
-      "artistId": "tool",
-      "year": 2001,
-      "genreIds": [
-        "metal",
-        "progressive-rock",
-        "progressive-metal"
-      ],
-      "cover": {
-        "src": "images/lateralus.jpg",
-        "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/fb/99/8c/fb998c1e-1a11-2434-0fa7-0d90beba5d2b/886447824764.jpg/600x600bb.jpg",
-        "source": "Apple Music / iTunes",
-        "alternates": [
-          "images/Tool_-_Lateralus.jpg"
-        ]
-      },
-      "description": "Komplekse rytmer, lange oppbygginger og atmosfæriske partier. La albumet få tid, og lytt etter hvordan mønstrene endrer seg."
-    },
-    {
-      "id": "absolution",
-      "title": "Absolution",
-      "artistId": "muse",
-      "year": 2003,
-      "genreIds": [
-        "alternative-rock",
-        "rock"
-      ],
-      "cover": {
-        "src": "images/absolution.jpg",
-        "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/4a/73/ab/4a73abdf-1d55-b3fe-484d-e023a507428e/5054197904233.jpg/600x600bb.jpg",
-        "source": "Apple Music / iTunes"
-      },
-      "description": "Dramatisk vokal, piano og massive gitarriff. Muse veksler mellom tett intensitet og store, åpne melodier."
-    },
-    {
-      "id": "the-colour-and-the-shape",
-      "title": "The Colour and the Shape",
-      "artistId": "foo-fighters",
-      "year": 1997,
-      "genreIds": [
-        "alternative-rock",
-        "rock"
-      ],
-      "cover": {
-        "src": "images/the-colour-and-the-shape.jpg",
-        "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/68/f5/86/68f586ca-a375-9965-a864-9e227e77ef5b/884977570328.jpg/600x600bb.jpg",
-        "source": "Apple Music / iTunes"
-      },
-      "description": "Melodisk rock med rå gitarer og personlige tekster. Stillere vers bygger seg opp mot energiske og fengende refrenger."
-    },
-    {
-      "id": "toxicity",
-      "title": "Toxicity",
-      "artistId": "system-of-a-down",
-      "year": 2001,
-      "genreIds": [
-        "metal",
-        "nu-metal"
-      ],
-      "cover": {
-        "src": "images/toxicity.jpg",
-        "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/82/51/52/825152b4-9423-b23b-c036-cc67ead732d4/888888046775.jpg/600x600bb.jpg",
-        "source": "Apple Music / iTunes",
-        "alternates": [
-          "images/SystemofaDownToxicityalbumcover.jpg"
-        ]
-      },
-      "description": "Brå rytmeskifter, skarpe riff og vokal som skifter mellom melodi og utbrudd. Et intenst album med mange uventede vendinger."
-    },
-    {
-      "id": "superunknown",
-      "title": "Superunknown",
-      "artistId": "soundgarden",
-      "year": 1994,
-      "genreIds": [
-        "grunge",
-        "alternative-rock"
-      ],
-      "cover": {
-        "src": "images/superunknown.jpg",
-        "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/69/60/2e/69602e04-f483-70a7-51b6-5dc6b58273ce/00602537879830.rgb.jpg/600x600bb.jpg",
-        "source": "Apple Music / iTunes"
-      },
-      "description": "Tunge riff og uvanlige rytmer møter Chris Cornells store vokal. Et mørkt, detaljert album med sterke melodiske øyeblikk."
-    },
-    {
-      "id": "dirt",
-      "title": "Dirt",
-      "artistId": "alice-in-chains",
-      "year": 1992,
-      "genreIds": [
-        "grunge",
-        "metal"
-      ],
-      "cover": {
-        "src": "images/dirt.jpg",
-        "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/54/26/62/5426627b-4707-7867-acc0-ce616d250381/074645247526.jpg/600x600bb.jpg",
-        "source": "Apple Music / iTunes"
-      },
-      "description": "Tunge gitarer og tette vokalharmonier gir dette albumet en mørk karakter. Sårbarhet og kraft ligger tett på hverandre."
-    },
-    {
-      "id": "white-pony",
-      "title": "White Pony",
-      "artistId": "deftones",
-      "year": 2000,
-      "genreIds": [
-        "alternative-rock",
-        "metal"
-      ],
-      "cover": {
-        "src": "images/white-pony.jpg",
-        "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/96/51/57/96515710-cf91-0663-6f5a-942acf6ea31b/093624919797.jpg/600x600bb.jpg",
-        "source": "Apple Music / iTunes"
-      },
-      "description": "Drømmende atmosfærer møter tunge gitarvegger. Deftones lar stillhet, tekstur og eksplosive partier spille mot hverandre."
-    },
-    {
-      "id": "morning-glory",
-      "title": "(What’s the Story) Morning Glory?",
-      "artistId": "oasis",
-      "year": 1995,
-      "genreIds": [
-        "rock",
-        "pop-rock"
-      ],
-      "cover": {
-        "src": "images/morning-glory.jpg",
-        "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/04/92/e0/0492e08b-cbcc-9969-9ad6-8f5a0888068c/5051961007107.jpg/600x600bb.jpg",
-        "source": "Apple Music / iTunes"
-      },
-      "description": "Britpop med store refrenger og varme gitarlag. Et melodisk album for både allsang og roligere lytting."
-    },
-    {
-      "id": "american-idiot",
-      "title": "American Idiot",
-      "artistId": "green-day",
-      "year": 2004,
-      "genreIds": [
-        "alternative-rock",
-        "rock"
-      ],
-      "cover": {
-        "src": "images/american-idiot.jpg",
-        "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/0e/17/f0/0e17f011-aadf-d4d1-1c7e-b61ce39f968b/093624947301.jpg/600x600bb.jpg",
-        "source": "Apple Music / iTunes"
-      },
-      "description": "Et fortellende rockalbum med punkenergi og lange låtforløp. Korte utbrudd og store refrenger gir historien framdrift."
-    },
-    {
-      "id": "in-the-court-of-the-crimson-king",
-      "title": "In the Court of the Crimson King",
-      "artistId": "king-crimson",
-      "year": 1969,
-      "genreIds": [
-        "progressive-rock",
-        "rock"
-      ],
-      "cover": {
-        "src": "images/in_the_Court_of_THE_CRIMSON_King.jpeg"
-      },
-      "description": "Et album fra King Crimson, utgitt i 1969. Utforsk samlingens progressive rock."
-    },
-    {
-      "id": "machine-head",
-      "title": "Machine Head",
-      "artistId": "deep-purple",
-      "year": 1972,
-      "genreIds": [
-        "hard-rock",
-        "rock"
-      ],
-      "cover": {
-        "src": "images/Machine_Head_album_cover.jpg"
-      },
-      "description": "Et hardrockalbum fra Deep Purple, utgitt i 1972."
-    },
-    {
-      "id": "2112",
-      "title": "2112",
-      "artistId": "rush",
-      "year": 1976,
-      "genreIds": [
-        "progressive-rock",
-        "rock"
-      ],
-      "cover": {
-        "src": "images/2112.webp"
-      },
-      "description": "Et album fra Rush, utgitt i 1976. Utforsk samlingens progressive rock."
-    },
-    {
-      "id": "british-steel",
-      "title": "British Steel",
-      "artistId": "judas-priest",
-      "year": 1980,
-      "genreIds": [
-        "metal"
-      ],
-      "cover": {
-        "src": "images/Judas_Priest_British_Steel.jpg"
-      },
-      "description": "Et metalalbum fra Judas Priest, utgitt i 1980."
-    },
-    {
-      "id": "rust-in-peace",
-      "title": "Rust in Peace",
-      "artistId": "megadeth",
-      "year": 1990,
-      "genreIds": [
-        "metal"
-      ],
-      "cover": {
-        "src": "images/Megadeth-RustInPeace.jpg"
-      },
-      "description": "Et metalalbum fra Megadeth, utgitt i 1990."
-    },
-    {
-      "id": "vulgar-display-of-power",
-      "title": "Vulgar Display of Power",
-      "artistId": "pantera",
-      "year": 1992,
-      "genreIds": [
-        "metal"
-      ],
-      "cover": {
-        "src": "images/vulgar_display_of_power.webp"
-      },
-      "description": "Et metalalbum fra Pantera, utgitt i 1992."
-    },
-    {
-      "id": "slipknot",
-      "title": "Slipknot",
-      "artistId": "slipknot",
-      "year": 1999,
-      "genreIds": [
-        "nu-metal",
-        "metal"
-      ],
-      "cover": {
-        "src": "images/slipknot.jpg"
-      },
-      "description": "Et nu metal-album fra Slipknot, utgitt i 1999."
-    }
-  ]
-}
+]
