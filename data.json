@@ -96,6 +96,34 @@
     {
       "id": "green-day",
       "name": "Green Day"
+    },
+    {
+      "id": "king-crimson",
+      "name": "King Crimson"
+    },
+    {
+      "id": "deep-purple",
+      "name": "Deep Purple"
+    },
+    {
+      "id": "rush",
+      "name": "Rush"
+    },
+    {
+      "id": "judas-priest",
+      "name": "Judas Priest"
+    },
+    {
+      "id": "megadeth",
+      "name": "Megadeth"
+    },
+    {
+      "id": "pantera",
+      "name": "Pantera"
+    },
+    {
+      "id": "slipknot",
+      "name": "Slipknot"
     }
   ],
   "genres": [
@@ -130,6 +158,14 @@
     {
       "id": "pop-rock",
       "name": "Poprock"
+    },
+    {
+      "id": "hard-rock",
+      "name": "Hardrock"
+    },
+    {
+      "id": "progressive-metal",
+      "name": "Progressiv metal"
     }
   ],
   "albums": [
@@ -275,7 +311,10 @@
       "cover": {
         "src": "images/dark-side-of-the-moon.jpg",
         "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/3e/76/b0/3e76b0e3-762b-2286-a019-8afb19cee541/886445635829.jpg/600x600bb.jpg",
-        "source": "Apple Music / iTunes"
+        "source": "Apple Music / iTunes",
+        "alternates": [
+          "images/dsotm.png"
+        ]
       },
       "description": "En sammenhengende reise gjennom tid, penger og menneskelige erfaringer. Lytt gjerne med hodetelefoner fra start til slutt."
     },
@@ -323,7 +362,10 @@
       "cover": {
         "src": "images/hybrid-theory.jpg",
         "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Features115/v4/f0/31/b2/f031b2b2-bcf0-6102-426f-e0b2c7437415/dj.vrgpwamf.jpg/600x600bb.jpg",
-        "source": "Apple Music / iTunes"
+        "source": "Apple Music / iTunes",
+        "alternates": [
+          "images/Linkin_Park_Hybrid_Theory_Album_Cover.jpg"
+        ]
       },
       "description": "Et intenst møte mellom rap, rock og elektronikk. Vekslingen mellom Mike Shinoda og Chester Bennington gir låtene særpreg."
     },
@@ -355,7 +397,10 @@
       "cover": {
         "src": "images/nevermind.jpg",
         "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/95/fd/b9/95fdb9b2-6d2b-92a6-97f2-51c1a6d77f1a/00602527874609.rgb.jpg/600x600bb.jpg",
-        "source": "Apple Music / iTunes"
+        "source": "Apple Music / iTunes",
+        "alternates": [
+          "images/nevermind.png"
+        ]
       },
       "description": "Forvrengte gitarer og fengende melodier i konstant spenning. Fra det eksplosive «Smells Like Teen Spirit» til stillere øyeblikk."
     },
@@ -429,12 +474,16 @@
       "artistId": "ac-dc",
       "year": 1980,
       "genreIds": [
-        "rock"
+        "rock",
+        "hard-rock"
       ],
       "cover": {
         "src": "images/back-in-black.jpg",
         "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/1e/14/58/1e145814-281a-58e0-3ab1-145f5d1af421/886443673441.jpg/600x600bb.jpg",
-        "source": "Apple Music / iTunes"
+        "source": "Apple Music / iTunes",
+        "alternates": [
+          "images/ACDC_Back_in_Black.png"
+        ]
       },
       "description": "Stramme trommer og bluesbaserte gitarriff. Et energisk album med plass til både groove og store allsangrefrenger."
     },
@@ -582,12 +631,16 @@
       "artistId": "led-zeppelin",
       "year": 1971,
       "genreIds": [
-        "rock"
+        "rock",
+        "hard-rock"
       ],
       "cover": {
         "src": "images/led-zeppelin-iv.jpg",
         "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/5c/15/9b/5c159b27-95ca-b9a7-84e3-28e795fffd39/dj.kvkrpptq.jpg/600x600bb.jpg",
-        "source": "Apple Music / iTunes"
+        "source": "Apple Music / iTunes",
+        "alternates": [
+          "images/Zeppelin_IV.jpg"
+        ]
       },
       "description": "Bluesbasert hardrock møter akustiske gitarer og folkemusikalske stemninger. Albumet beveger seg mellom tungt driv og roligere partier."
     },
@@ -603,7 +656,10 @@
       "cover": {
         "src": "images/paranoid.jpg",
         "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/93/74/16/93741672-cedb-1850-dcd9-113a374336d6/4050538642872.jpg/600x600bb.jpg",
-        "source": "Apple Music / iTunes"
+        "source": "Apple Music / iTunes",
+        "alternates": [
+          "images/Black_Sabbath_-_Paranoid.jpg"
+        ]
       },
       "description": "Mørke gitarriff og tunge rytmer danner et kompakt og slagkraftig album. En inngang til Black Sabbaths særegne metalunivers."
     },
@@ -614,12 +670,16 @@
       "year": 2001,
       "genreIds": [
         "metal",
-        "progressive-rock"
+        "progressive-rock",
+        "progressive-metal"
       ],
       "cover": {
         "src": "images/lateralus.jpg",
         "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/fb/99/8c/fb998c1e-1a11-2434-0fa7-0d90beba5d2b/886447824764.jpg/600x600bb.jpg",
-        "source": "Apple Music / iTunes"
+        "source": "Apple Music / iTunes",
+        "alternates": [
+          "images/Tool_-_Lateralus.jpg"
+        ]
       },
       "description": "Komplekse rytmer, lange oppbygginger og atmosfæriske partier. La albumet få tid, og lytt etter hvordan mønstrene endrer seg."
     },
@@ -667,7 +727,10 @@
       "cover": {
         "src": "images/toxicity.jpg",
         "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/82/51/52/825152b4-9423-b23b-c036-cc67ead732d4/888888046775.jpg/600x600bb.jpg",
-        "source": "Apple Music / iTunes"
+        "source": "Apple Music / iTunes",
+        "alternates": [
+          "images/SystemofaDownToxicityalbumcover.jpg"
+        ]
       },
       "description": "Brå rytmeskifter, skarpe riff og vokal som skifter mellom melodi og utbrudd. Et intenst album med mange uventede vendinger."
     },
@@ -750,6 +813,101 @@
         "source": "Apple Music / iTunes"
       },
       "description": "Et fortellende rockalbum med punkenergi og lange låtforløp. Korte utbrudd og store refrenger gir historien framdrift."
+    },
+    {
+      "id": "in-the-court-of-the-crimson-king",
+      "title": "In the Court of the Crimson King",
+      "artistId": "king-crimson",
+      "year": 1969,
+      "genreIds": [
+        "progressive-rock",
+        "rock"
+      ],
+      "cover": {
+        "src": "images/in_the_Court_of_THE_CRIMSON_King.jpeg"
+      },
+      "description": "Et album fra King Crimson, utgitt i 1969. Utforsk samlingens progressive rock."
+    },
+    {
+      "id": "machine-head",
+      "title": "Machine Head",
+      "artistId": "deep-purple",
+      "year": 1972,
+      "genreIds": [
+        "hard-rock",
+        "rock"
+      ],
+      "cover": {
+        "src": "images/Machine_Head_album_cover.jpg"
+      },
+      "description": "Et hardrockalbum fra Deep Purple, utgitt i 1972."
+    },
+    {
+      "id": "2112",
+      "title": "2112",
+      "artistId": "rush",
+      "year": 1976,
+      "genreIds": [
+        "progressive-rock",
+        "rock"
+      ],
+      "cover": {
+        "src": "images/2112.webp"
+      },
+      "description": "Et album fra Rush, utgitt i 1976. Utforsk samlingens progressive rock."
+    },
+    {
+      "id": "british-steel",
+      "title": "British Steel",
+      "artistId": "judas-priest",
+      "year": 1980,
+      "genreIds": [
+        "metal"
+      ],
+      "cover": {
+        "src": "images/Judas_Priest_British_Steel.jpg"
+      },
+      "description": "Et metalalbum fra Judas Priest, utgitt i 1980."
+    },
+    {
+      "id": "rust-in-peace",
+      "title": "Rust in Peace",
+      "artistId": "megadeth",
+      "year": 1990,
+      "genreIds": [
+        "metal"
+      ],
+      "cover": {
+        "src": "images/Megadeth-RustInPeace.jpg"
+      },
+      "description": "Et metalalbum fra Megadeth, utgitt i 1990."
+    },
+    {
+      "id": "vulgar-display-of-power",
+      "title": "Vulgar Display of Power",
+      "artistId": "pantera",
+      "year": 1992,
+      "genreIds": [
+        "metal"
+      ],
+      "cover": {
+        "src": "images/vulgar_display_of_power.webp"
+      },
+      "description": "Et metalalbum fra Pantera, utgitt i 1992."
+    },
+    {
+      "id": "slipknot",
+      "title": "Slipknot",
+      "artistId": "slipknot",
+      "year": 1999,
+      "genreIds": [
+        "nu-metal",
+        "metal"
+      ],
+      "cover": {
+        "src": "images/slipknot.jpg"
+      },
+      "description": "Et nu metal-album fra Slipknot, utgitt i 1999."
     }
   ]
 }

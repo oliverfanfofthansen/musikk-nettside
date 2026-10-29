@@ -5,7 +5,8 @@
   "description": "Et musikkbibliotek med albumdata i JSON",
   "scripts": {
     "start": "node server.cjs",
-    "check": "node --check script.js && node --check server.cjs && node scripts/check-data.cjs"
+    "check": "node --check script.js && node --check server.cjs && node --check scripts/check-data.cjs && node --check scripts/library.test.cjs && node scripts/check-data.cjs && node scripts/library.test.cjs",
+    "test": "node scripts/library.test.cjs"
   },
   "engines": {
     "node": ">=18"

@@ -69,18 +69,29 @@ h2 { font-size: 29px; line-height: 1.2; letter-spacing: -1px; margin: 0; }
 .results-heading { display: flex; align-items: center; justify-content: space-between; min-height: 65px; gap: 12px; }
 .results-heading p { color: var(--muted); font-size: 11px; margin: 0; }
 .text-button { background: transparent; border: 0; color: var(--accent); padding: 5px 0; font-size: 11px; }
-.album-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 24px; row-gap: 31px; }
+.album-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 24px; row-gap: 31px; margin: 0; padding: 0; list-style: none; }
 .album-card { min-width: 0; }
 .album-button { display: block; width: 100%; text-align: left; padding: 0; border: 0; background: transparent; border-radius: 7px; }
-.cover-wrap { position: relative; aspect-ratio: 1; overflow: hidden; border-radius: 7px; background: #24202d; border: 1px solid #ffffff09; }
+.cover-wrap { display: block; position: relative; aspect-ratio: 1; overflow: hidden; border-radius: 7px; background: #24202d; border: 1px solid #ffffff09; }
 .album-cover { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .3s, filter .3s; }
 .album-button:hover .album-cover { transform: scale(1.045); filter: brightness(.8); }
 .cover-action { position: absolute; right: 13px; bottom: 13px; border-radius: 50%; height: 35px; width: 35px; display: grid; place-items: center; background: var(--accent); color: #201734; font-size: 20px; opacity: 0; transform: translateY(8px); transition: opacity .2s, transform .2s; }
 .album-button:hover .cover-action, .album-button:focus-visible .cover-action { opacity: 1; transform: none; }
 .card-meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; color: #a59cae; font-size: 9px; letter-spacing: .5px; }
 .card-genre { color: var(--accent); }
-.album-title { font-size: 14px; font-weight: 650; line-height: 1.35; letter-spacing: -.2px; margin: 6px 0 3px; overflow-wrap: anywhere; }
-.card-artist { margin: 0; color: var(--muted); font-size: 12px; }
+.album-title { display: block; font-size: 14px; font-weight: 650; line-height: 1.35; letter-spacing: -.2px; margin: 6px 0 3px; overflow-wrap: anywhere; }
+.card-artist { display: block; margin: 0; color: var(--muted); font-size: 12px; }
+.album-button[aria-current="true"] .cover-wrap { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+
+/* Forslag fra søket, med samme tastaturnavigasjon som før sammenslåingen. */
+#music-list { position: absolute; z-index: 10; top: calc(100% + 8px); left: 0; width: 100%; max-height: 330px; overflow-y: auto; margin: 0; padding: 7px; list-style: none; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); box-shadow: 0 20px 45px #0007; }
+#music-list [role="option"] { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 12px; border-radius: 5px; cursor: pointer; }
+#music-list [role="option"]:hover, #music-list [aria-selected="true"] { background: #302939; }
+.result-main { display: flex; flex-direction: column; gap: 3px; }
+.result-album { font-size: 13px; font-weight: 650; }
+.result-artist, .result-year { color: var(--muted); font-size: 11px; }
+mark { color: inherit; background: #b4a0ff40; border-radius: 2px; }
+#music-list .no-results { color: var(--muted); font-size: 12px; cursor: default; }
 .empty-state { text-align: center; padding: 55px 20px 70px; }
 .empty-state > span { font-size: 48px; color: var(--accent); }
 .empty-state h3 { font-size: 23px; margin: 10px 0; }

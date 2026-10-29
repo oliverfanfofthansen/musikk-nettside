@@ -9,6 +9,7 @@ const genreFilters = byId("genre-filters");
 const albumGrid = byId("album-grid");
 const searchStatus = byId("search-status");
 const albumDialog = byId("album-dialog");
+const musicList = byId("music-list");
 const controls = [searchInput, decadeSelect, sortSelect, byId("random-album")];
 
 let albums = [];
@@ -16,6 +17,9 @@ let albumsById = new Map();
 const albumCards = new Map();
 let activeGenre = "all";
 let loading = false;
+let currentResults = [];
+let activeIndex = -1;
+let selectedAlbumId = null;
 
 const PLACEHOLDER_IMAGE = "data:image/svg+xml," + encodeURIComponent(
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">' +
@@ -25,11 +29,14 @@ const PLACEHOLDER_IMAGE = "data:image/svg+xml," + encodeURIComponent(
     '<circle cx="200" cy="200" r="8" fill="#151219"/></svg>'
 );
 
-function setCover(image, src, alt) {
+function setCover(image, src, alt, alternates = []) {
+    const candidates = [...new Set([src, ...alternates, PLACEHOLDER_IMAGE])];
+    let candidateIndex = 0;
     image.alt = alt;
     image.onerror = () => {
-        image.onerror = null;
-        image.src = PLACEHOLDER_IMAGE;
+        candidateIndex += 1;
+        if (candidateIndex >= candidates.length - 1) image.onerror = null;
+        image.src = candidates[candidateIndex];
     };
     image.src = src;
 }
@@ -69,6 +76,9 @@ function validateLibrary(data) {
         check(new Set(album.genreIds).size === album.genreIds.length);
         check(album.genreIds.every(id => genreIds.has(id)));
         check(album.cover && validText(album.cover.src));
+        if (album.cover.alternates !== undefined) {
+            check(Array.isArray(album.cover.alternates) && album.cover.alternates.every(validText));
+        }
     }
     check(data.collection && validText(data.collection.title));
     check(data.albums.some(album => album.id === data.collection.featuredAlbumId));
@@ -114,13 +124,14 @@ async function loadMusic() {
         byId("total-count").textContent = albums.length + " album å oppdage";
         const featured = albumsById.get(data.collection.featuredAlbumId);
         const secondCover = albums.find(album => album.artistId !== featured.artistId) || featured;
-        setCover(byId("hero-front-cover"), featured.cover.src, "");
-        setCover(byId("hero-back-cover"), secondCover.cover.src, "");
+        setCover(byId("hero-front-cover"), featured.cover.src, "", featured.cover.alternates);
+        setCover(byId("hero-back-cover"), secondCover.cover.src, "", secondCover.cover.alternates);
         controls.forEach(control => { control.disabled = false; });
         renderAlbums();
     } catch (error) {
         console.error("Musikkbibliotek:", error);
         albumGrid.replaceChildren();
+        closeList();
         byId("empty-state").hidden = true;
         byId("error-message").hidden = false;
         byId("reset-filters").hidden = true;
@@ -159,6 +170,11 @@ function buildFilters(genres) {
     decadeSelect.value = decades.some(decade => String(decade) === selectedDecade) ? selectedDecade : "all";
 }
 
+// Behold sorteringen fra den andre grenen: ignorer innledende «The».
+function sortTitle(title) {
+    return title.replace(/^the\s+/i, "");
+}
+
 function getFilteredAlbums() {
     const terms = normalize(searchInput.value).split(/\s+/).filter(Boolean);
     const results = albums.filter(album =>
@@ -166,10 +182,10 @@ function getFilteredAlbums() {
         (activeGenre === "all" || album.genreIds.includes(activeGenre)) &&
         (decadeSelect.value === "all" || Math.floor(album.year / 10) * 10 === Number(decadeSelect.value))
     );
-    const compareTitle = (a, b) => a.title.localeCompare(b.title, "nb");
+    const compareTitle = (a, b) => sortTitle(a.title).localeCompare(sortTitle(b.title), "nb") || a.title.localeCompare(b.title, "nb");
     const sorters = {
         title: compareTitle,
-        artist: (a, b) => a.artist.name.localeCompare(b.artist.name, "nb") || a.year - b.year || compareTitle(a, b),
+        artist: (a, b) => sortTitle(a.artist.name).localeCompare(sortTitle(b.artist.name), "nb") || a.year - b.year || compareTitle(a, b),
         newest: (a, b) => b.year - a.year || compareTitle(a, b),
         oldest: (a, b) => a.year - b.year || compareTitle(a, b)
     };
@@ -178,7 +194,7 @@ function getFilteredAlbums() {
 }
 
 function createAlbumCard(album) {
-    const article = document.createElement("article");
+    const article = document.createElement("li");
     article.className = "album-card";
     const button = document.createElement("button");
     button.type = "button";
@@ -187,7 +203,7 @@ function createAlbumCard(album) {
     button.setAttribute("aria-label", "Se " + album.title + " av " + album.artist.name);
     button.setAttribute("aria-haspopup", "dialog");
 
-    const coverWrap = document.createElement("div");
+    const coverWrap = document.createElement("span");
     coverWrap.className = "cover-wrap";
     const image = document.createElement("img");
     image.className = "album-cover";
@@ -198,14 +214,14 @@ function createAlbumCard(album) {
     image.loading = "eager";
     image.decoding = "async";
     // Knappens navn beskriver albumet; coveret er dekorativt i kortet.
-    setCover(image, album.cover.src, "");
+    setCover(image, album.cover.src, "", album.cover.alternates);
     const action = document.createElement("span");
     action.className = "cover-action";
     action.textContent = "↗";
     action.setAttribute("aria-hidden", "true");
     coverWrap.append(image, action);
 
-    const meta = document.createElement("div");
+    const meta = document.createElement("span");
     meta.className = "card-meta";
     const genre = document.createElement("span");
     genre.className = "card-genre";
@@ -213,10 +229,10 @@ function createAlbumCard(album) {
     const year = document.createElement("span");
     year.textContent = album.year;
     meta.append(genre, year);
-    const title = document.createElement("h3");
+    const title = document.createElement("span");
     title.className = "album-title";
     title.textContent = album.title;
-    const artist = document.createElement("p");
+    const artist = document.createElement("span");
     artist.className = "card-artist";
     artist.textContent = album.artist.name;
     button.append(coverWrap, meta, title, artist);
@@ -235,6 +251,7 @@ function renderAlbums() {
         fragment.append(albumCards.get(album.id));
     });
     albumGrid.replaceChildren(fragment);
+    markSelected();
     byId("empty-state").hidden = results.length > 0;
     const hasFilters = searchInput.value.trim() !== "" || activeGenre !== "all" || decadeSelect.value !== "all";
     byId("reset-filters").hidden = !hasFilters && sortSelect.value === "collection";
@@ -246,22 +263,116 @@ function renderAlbums() {
     });
 }
 
+function markSelected() {
+    albumGrid.querySelectorAll("button[data-album-id]").forEach(button => {
+        if (button.dataset.albumId === selectedAlbumId) button.setAttribute("aria-current", "true");
+        else button.removeAttribute("aria-current");
+    });
+}
+
+// Forslagslisten og galleriet bruker samme filtrering og sortering.
+function appendHighlighted(parent, text, terms) {
+    text.split(/(\s+)/).forEach(part => {
+        const normalized = normalize(part);
+        const term = terms.find(value => normalized.startsWith(value));
+        if (!term) {
+            parent.append(part);
+            return;
+        }
+        const mark = document.createElement("mark");
+        mark.textContent = part.slice(0, term.length);
+        parent.append(mark, part.slice(term.length));
+    });
+}
+
+function setActive(index) {
+    const options = musicList.querySelectorAll('[role="option"][data-album-id]');
+    options.forEach(option => option.setAttribute("aria-selected", "false"));
+    activeIndex = index;
+    if (index < 0 || !options[index]) {
+        searchInput.removeAttribute("aria-activedescendant");
+        return;
+    }
+    options[index].setAttribute("aria-selected", "true");
+    searchInput.setAttribute("aria-activedescendant", options[index].id);
+    options[index].scrollIntoView({ block: "nearest" });
+}
+
+function closeList() {
+    musicList.hidden = true;
+    searchInput.setAttribute("aria-expanded", "false");
+    setActive(-1);
+}
+
+function updateResults() {
+    const terms = normalize(searchInput.value).split(/\s+/).filter(Boolean);
+    musicList.replaceChildren();
+    currentResults = [];
+    setActive(-1);
+    if (!terms.length) {
+        closeList();
+        return;
+    }
+    currentResults = getFilteredAlbums();
+    if (!currentResults.length) {
+        const empty = document.createElement("li");
+        empty.className = "no-results";
+        empty.setAttribute("role", "option");
+        empty.setAttribute("aria-disabled", "true");
+        empty.setAttribute("aria-selected", "false");
+        empty.textContent = "Ingen album funnet";
+        musicList.append(empty);
+    }
+    currentResults.forEach(album => {
+        const option = document.createElement("li");
+        option.id = "result-" + album.id;
+        option.dataset.albumId = album.id;
+        option.setAttribute("role", "option");
+        option.setAttribute("aria-selected", "false");
+        const main = document.createElement("span");
+        main.className = "result-main";
+        const title = document.createElement("span");
+        title.className = "result-album";
+        appendHighlighted(title, album.title, terms);
+        const artist = document.createElement("span");
+        artist.className = "result-artist";
+        appendHighlighted(artist, album.artist.name, terms);
+        const year = document.createElement("span");
+        year.className = "result-year";
+        year.textContent = album.year;
+        main.append(title, artist);
+        option.append(main, year);
+        musicList.append(option);
+    });
+    musicList.hidden = false;
+    searchInput.setAttribute("aria-expanded", "true");
+}
+
+function refreshResults() {
+    renderAlbums();
+    if (!musicList.hidden) updateResults();
+}
+
 function resetFilters() {
     searchInput.value = "";
     activeGenre = "all";
     decadeSelect.value = "all";
     sortSelect.value = "collection";
+    closeList();
     renderAlbums();
     searchInput.focus();
 }
 
 function showAlbum(album) {
+    selectedAlbumId = album.id;
+    markSelected();
+    closeList();
     byId("album-title").textContent = album.title;
     byId("album-artist").textContent = album.artist.name;
     byId("album-artist-detail").textContent = album.artist.name;
     byId("album-year").textContent = album.year;
     byId("album-description").textContent = album.description;
-    setCover(byId("album-image"), album.cover.src, "Albumcover for " + album.title + " av " + album.artist.name);
+    setCover(byId("album-image"), album.cover.src, "Albumcover for " + album.title + " av " + album.artist.name, album.cover.alternates);
     byId("album-genres").replaceChildren(...album.genres.map(genre => {
         const tag = document.createElement("span");
         tag.className = "genre-tag";
@@ -272,14 +383,47 @@ function showAlbum(album) {
     albumDialog.showModal();
 }
 
-searchInput.addEventListener("input", renderAlbums);
-decadeSelect.addEventListener("change", renderAlbums);
-sortSelect.addEventListener("change", renderAlbums);
+searchInput.addEventListener("input", () => {
+    renderAlbums();
+    updateResults();
+});
+searchInput.addEventListener("focus", () => {
+    if (searchInput.value.trim()) updateResults();
+});
+searchInput.addEventListener("keydown", event => {
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+        event.preventDefault();
+        if (musicList.hidden) updateResults();
+        if (!currentResults.length) return;
+        const step = event.key === "ArrowDown" ? 1 : -1;
+        setActive(activeIndex < 0
+            ? (step > 0 ? 0 : currentResults.length - 1)
+            : (activeIndex + step + currentResults.length) % currentResults.length);
+    } else if (event.key === "Enter" && !musicList.hidden) {
+        const album = currentResults[activeIndex] || (currentResults.length === 1 ? currentResults[0] : null);
+        if (album) {
+            event.preventDefault();
+            showAlbum(album);
+        }
+    } else if (event.key === "Escape" || event.key === "Tab") closeList();
+});
+musicList.addEventListener("click", event => {
+    const option = event.target.closest("li[data-album-id]");
+    if (option) showAlbum(albumsById.get(option.dataset.albumId));
+});
+document.addEventListener("click", event => {
+    if (!event.target.closest(".search-container")) closeList();
+});
+decadeSelect.addEventListener("change", refreshResults);
+sortSelect.addEventListener("change", () => {
+    refreshResults();
+    byId("sort-status").textContent = "Sortert: " + sortSelect.selectedOptions[0].textContent;
+});
 genreFilters.addEventListener("click", event => {
     const button = event.target.closest("button[data-genre]");
     if (!button) return;
     activeGenre = button.dataset.genre;
-    renderAlbums();
+    refreshResults();
 });
 albumGrid.addEventListener("click", event => {
     const button = event.target.closest("button[data-album-id]");

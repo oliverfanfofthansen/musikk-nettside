@@ -1,6 +1,6 @@
 # Musikkbibliotek
 
-En responsiv albumsamling i HTML, CSS og JavaScript, med 40 album fra 23 artister.
+En responsiv albumsamling i HTML, CSS og JavaScript, med 47 album fra 30 artister.
 Alle albumdata ligger i `data.json`. Coverne ligger lokalt i `images/`;
 siden trenger ingen ekstern musikk-API ved bruk.
 
@@ -23,7 +23,8 @@ slik at de innlastede bildene beholdes.
 
 Kjør `node scripts/check-data.cjs` for kontroll av ID-er og referanser, eksakte
 filnavn og bildeformatet til alle coverfilene. `npm run check` utfører i tillegg
-syntakskontroll når npm er tilgjengelig.
+syntakskontroll og regresjonstester når npm er tilgjengelig.
+Testene kan også kjøres direkte med `node scripts/library.test.cjs`.
 
 ## Datastruktur
 
@@ -43,7 +44,8 @@ Eksempel på et album:
   "year": 1986,
   "genreIds": ["metal"],
   "cover": {
-    "src": "images/Metallica_-_Master_of_Puppets_cover.jpg"
+    "src": "images/Metallica_-_Master_of_Puppets_cover.jpg",
+    "alternates": []
   },
   "description": "En kort beskrivelse av albumet."
 }
@@ -63,17 +65,23 @@ Rekkefølgen i `albums` er sidens «Utvalgt rekkefølge».
 JavaScript validerer datastrukturen, unike ID-er og alle referanser før visning.
 Ved feil vises en forklaring og mulighet til å prøve igjen.
 Album uten tilgjengelig cover får et reservebilde.
+Hvis `cover.alternates` inneholder lokale bildestier, prøves disse først når
+hovedcoveret ikke kan lastes. Alternative covere fra den sammenslåtte katalogen er beholdt.
 
 ## Funksjoner
 
 Søk på tvers av album, artist, sjanger og år, kombinert med sjanger- og tiårsfilter.
+Søkeforslag viser uthevede treff og kan velges med piltaster og Enter.
+Escape eller Tab lukker forslagslisten. Forslagene følger gjeldende filtre og sortering.
 Sorter etter tittel, artist eller år. Åpne et album for detaljer, eller bruk
 «Overrask meg» for et tilfeldig album fra hele samlingen.
 Albumvinduet støtter tastaturnavigasjon og lukkes med Escape.
+Sist valgte album markeres i galleriet. Alfabetisk sortering bruker norsk
+rekkefølge og ignorerer innledende «The» i album- og artistnavn.
 
 ## Kilder
 
-De fem opprinnelige coverne er beholdt. Nye covere er hentet fra
+Opprinnelige og innkommende coverfiler er beholdt. Nedlastede covere er hentet fra
 [Apple Music / iTunes](https://music.apple.com/); kildeadressen ligger i
 `cover.sourceUrl` på de nye albumene. Coverrettighetene tilhører de respektive rettighetshaverne.
 Beskrivelsene er skrevet for dette biblioteket.
